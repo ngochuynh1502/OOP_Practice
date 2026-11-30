@@ -4,23 +4,18 @@ Playwright OOP Practice Project
 
 1. What Is OOP?
 
-Object-Oriented Programming (OOP) is a way of organizing software around
-objects. An object combines state (data) with behavior (methods) that operates
-on that data.
+Object-Oriented Programming (OOP) is a way of organizing software around objects.
+An object combines state (data) with behavior (methods) that operates on that data.
 
 The four commonly discussed OOP principles are:
 
-- Encapsulation: Keep internal state and implementation details controlled
-  behind a clear public interface.
-- Abstraction: Expose useful operations while hiding low-level implementation
-  details.
+- Encapsulation: Keep internal state and implementation details controlled behind a clear public interface.
+- Abstraction: Expose useful operations while hiding low-level implementation details.
 - Inheritance: Reuse or specialize behavior from a parent class.
-- Polymorphism: Allow different implementations to be used through a common
-  contract.
+- Polymorphism: Allow different implementations to be used through a common contract.
 
 OOP is useful when it makes responsibilities clearer and code easier to reuse.
-It is not necessary to force every principle or create a class for every piece
-of data.
+It is not necessary to force every principle or create a class for every piece of data.
 
 
 2. OOP Already Used in This Project
@@ -28,25 +23,21 @@ of data.
 Page Object Model
 
 - BookStorePage and LoginPage represent individual application pages.
-- They keep page locators inside classes and expose actions such as
-  searchBook(), login(), and addBookByTitle().
-- This is an abstraction: test scenarios can describe user actions without
-  directly repeating locator details.
+- They keep page locators inside classes and expose actions such as searchBook(), login(), and addBookByTitle().
+- This is an abstraction: test scenarios can describe user actions without directly repeating locator details.
 
 Encapsulation
 
 - Concrete page classes use private readonly Locator fields for page elements.
 - Tests call public methods instead of reaching into those locators.
 - BasePage exposes its Playwright Page to subclasses through a protected field.
-- AuthApi and BookApi keep the APIRequestContext as a private constructor
-  dependency.
+- AuthApi and BookApi keep the APIRequestContext as a private constructor dependency.
 
 Inheritance
 
 - BookStorePage, LoginPage, and ProfilePage extend BasePage.
 - BasePage provides a shared goto(url) method.
-- ProfilePage uses the inherited navigation method and keeps its
-  profile-specific URL and page-content checks in gotoProfilePage().
+- ProfilePage uses the inherited navigation method and keeps its profile-specific URL and page-content checks in gotoProfilePage().
 
 Composition and Dependency Injection
 
@@ -58,51 +49,37 @@ Composition and Dependency Injection
 Test Data
 
 - User, book, and search data are stored separately from page and API classes.
-- Plain TypeScript objects and constants are appropriate for the current data;
-  dedicated data classes are not required.
-- UserData currently includes the username, password, and user ID as plain
-  object properties.
+- Plain TypeScript objects and constants are appropriate for the current data; dedicated data classes are not required.
+- UserData currently includes the username, password, and user ID as plain object properties.
 
 Polymorphism
 
-- There is no meaningful use of polymorphism in the current project because
-  there are not multiple page or API implementations that need to be
-  interchangeable.
+- There is no meaningful use of polymorphism in the current project because there are not multiple page or API implementations that need to be interchangeable.
 
 
 3. Advanced Improvements
 
 3.1 Apply SOLID principles pragmatically:
-  - Single Responsibility: keep page interactions in Page Objects and HTTP
-    operations in API clients.
-  - Dependency Inversion: continue injecting Playwright dependencies rather
-    than constructing them inside API and page classes.
-  - Open/Closed and Liskov Substitution: consider these when there are real
-    alternate implementations, not as a reason to add unnecessary inheritance.
+  - Single Responsibility: keep page interactions in Page Objects and HTTP operations in API clients.
+  - Dependency Inversion: continue injecting Playwright dependencies rather than constructing them inside API and page classes.
+  - Open/Closed and Liskov Substitution: consider these when there are real alternate implementations, not as a reason to add unnecessary inheritance.
 
-3.2 AuthApi already defines response types and validates the HTTP status and
-  response shape at runtime for login and token generation. BookApi currently
-  returns APIResponse without validating endpoint-specific response bodies.
-  Add response models and runtime validation there when callers need to rely
-  on those response bodies; TypeScript types alone do not validate network JSON.
+3.2 AuthApi already defines response types and validates the HTTP status and response shape at runtime for login and token generation.
+BookApi currently returns APIResponse without validating endpoint-specific response bodies.
+Add response models and runtime validation there when callers need to rely on those response bodies; TypeScript types alone do not validate network JSON.
 
-3.3 AuthApi currently shares its status and response-shape checks through a
-  private helper. If equivalent validation is added to BookApi, consider
-  extracting shared logic only when there is enough common behavior to justify
-  a shared helper or API base class.
+3.3 AuthApi currently shares its status and response-shape checks through a private helper.
+If equivalent validation is added to BookApi, consider extracting shared logic only when there is enough common behavior to justify a shared helper or API base class.
 
-3.4 If end-to-end workflows are reused across many tests, compose a small
-  workflow/service object from Page Objects and API clients. Keep the Page
-  Objects focused on one page and avoid coupling them directly to test data.
+3.4 If end-to-end workflows are reused across many tests, compose a small workflow/service object from Page Objects and API clients.
+Keep the Page Objects focused on one page and avoid coupling them directly to test data.
 
-3.5 Add interfaces or strategy implementations only when the project needs
-  interchangeable behaviors, such as multiple environments or alternate
-  service implementations. Do not add polymorphism just to demonstrate it.
+3.5 Add interfaces or strategy implementations only when the project needs interchangeable behaviors, such as multiple environments or alternate service implementations.
+Do not add polymorphism just to demonstrate it.
 
 
 4. Summary
 
-The project already uses practical OOP through Page Objects, API client
-classes, encapsulation, inheritance, and fixture-based dependency injection.
-AuthApi already validates its responses. Advanced patterns should be introduced only when
-the project has a concrete need for them.
+The project already uses practical OOP through Page Objects, API client classes, encapsulation, inheritance, and fixture-based dependency injection.
+AuthApi already validates its responses.
+Advanced patterns should be introduced only when the project has a concrete need for them.
