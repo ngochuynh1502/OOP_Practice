@@ -7,7 +7,7 @@ test('Scenario 1: Add book successfully', async ({bookStorePage, profilePage, au
     const { userId } = await authApi.login( userData.username, userData.password );
 
     // Gen token
-    const token = await authApi.generateToken( userData.username, userData.password );
+    const { token } = await authApi.generateToken( userData.username, userData.password );
 
     //search book and get isbn
     await bookStorePage.goto();

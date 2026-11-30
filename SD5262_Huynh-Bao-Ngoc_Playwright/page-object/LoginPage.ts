@@ -1,6 +1,6 @@
-import { expect, Page, Locator, type APIRequestContext } from '@playwright/test';
+import { expect, Page, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
-import { Login_API_URL, Login_URL } from '../constants/url.ts';
+import { Login_URL } from '../constants/url.ts';
 
 export class LoginPage extends BasePage {
   private readonly usernameInput: Locator;
@@ -26,19 +26,6 @@ export class LoginPage extends BasePage {
     await expect(this.page.locator('#userName-value')).toHaveText(username);
   }
 
-  // //Login via API and return token and userId.
-  // static async generateToken(request: APIRequestContext, username: string, password: string) {
-  //   const resp = await request.post(Login_API_URL, {
-  //     data: { userName: username, password },
-  //     headers: { 'Content-Type': 'application/json' }
-  //   });
-  //   if (!resp.ok()) {
-  //     throw new Error(`Login API failed: ${resp.status()} ${await resp.text()}`);
-  //   }
-  //   const body = await resp.json();
-  //   return { token: body.token, userId: body.userId || body.userID };
-  // }
-  //get token and userId from UI after login
   async getTokenFromUI(): Promise<{ token: string | null; userId: string | null }> {
     await this.page.waitForFunction(() =>
       document.cookie.includes('token')

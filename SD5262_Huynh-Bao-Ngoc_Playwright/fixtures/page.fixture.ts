@@ -1,12 +1,12 @@
 import { test as base } from '@playwright/test';
 import { BookStorePage } from '../page-object/BookStorePage';
 import { LoginPage } from '../page-object/LoginPage';
-import { Profile } from '../page-object/ProfilePage';
+import { ProfilePage } from '../page-object/ProfilePage';
 
 export type PageFixtures = {
   loginPage: LoginPage;
   bookStorePage: BookStorePage;
-  profilePage: Profile;
+  profilePage: ProfilePage;
 };
 
 export const pageFixtures = base.extend<PageFixtures>({
@@ -17,6 +17,6 @@ export const pageFixtures = base.extend<PageFixtures>({
     await use(new BookStorePage(page));
   },
   profilePage: async ({ page }, use) => {
-    await use(new Profile(page));
+    await use(new ProfilePage(page));
   },
 });

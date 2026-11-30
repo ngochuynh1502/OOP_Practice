@@ -22,9 +22,6 @@ test('Scenario 2: Delete book successfully', async ({ loginPage, bookStorePage, 
     await profilePage.gotoProfilePage();
     await profilePage.verifyBookDisplayed(bookTitle, true);
 
-    // page.on('dialog', async dialog => {
-    //     await dialog.accept();
-    // });
     await profilePage.deleteTheBook(bookTitle);
     await profilePage.verifyBookDisplayed(bookTitle, false);
 });

@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { Profile_URL } from "../constants/url.ts";
 import { BasePage } from "./BasePage";
 
-export class Profile extends BasePage {
+export class ProfilePage extends BasePage {
   private readonly usernameValue: Locator;
   private readonly searchBox: Locator;
   private readonly deleteIcon: Locator;
@@ -67,7 +67,6 @@ export class Profile extends BasePage {
     } else {
       console.log(`Book "${bookTitle}" is not displayed in Profile page`);
       await expect(bookLink).toHaveCount(0);
-      //await expect(noRowsText).toBeVisible();
     }
   }
 

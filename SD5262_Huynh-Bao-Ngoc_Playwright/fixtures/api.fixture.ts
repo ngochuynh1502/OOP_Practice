@@ -15,23 +15,3 @@ export const apiTest = pageFixtures.extend<ApiFixtures>({
     await use(new BookApi(request));
   },
 });
-
-// import { AuthApi } from "../api/AuthApi";
-// import { BookApi } from "../api/BookApi";
-// import type { APIRequestContext } from "@playwright/test";
-
-// export const apiFixtures = {
-//   authApi: async (
-//     { request }: { request: APIRequestContext },
-//     use: any
-//   ) => {
-//     await use(new AuthApi(request));
-//   },
-
-//   bookApi: async (
-//     { request }: { request: APIRequestContext },
-//     use: any
-//   ) => {
-//     await use(new BookApi(request));
-//   },
-// };
