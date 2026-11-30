@@ -1,0 +1,137 @@
+OBJECT-ORIENTED PROGRAMMING REVIEW
+Playwright OOP Practice Project
+
+
+1. What Is OOP?
+
+Object-Oriented Programming (OOP) is a way of organizing software around
+objects. An object combines state (data) with behavior (methods) that operates
+on that data.
+
+The four commonly discussed OOP principles are:
+
+- Encapsulation: Keep internal state and implementation details controlled
+  behind a clear public interface.
+- Abstraction: Expose useful operations while hiding low-level implementation
+  details.
+- Inheritance: Reuse or specialize behavior from a parent class.
+- Polymorphism: Allow different implementations to be used through a common
+  contract.
+
+OOP is useful when it makes responsibilities clearer and code easier to reuse.
+It is not necessary to force every principle or create a class for every piece
+of data.
+
+
+2. OOP Already Used in This Project
+
+Page Object Model
+
+- BookStorePage and LoginPage represent individual application pages.
+- They keep page locators inside classes and expose actions such as
+  searchBook(), login(), and addBookByTitle().
+- This is an abstraction: test scenarios can describe user actions without
+  directly repeating locator details.
+
+Encapsulation
+
+- Page classes use private readonly Locator fields for page elements.
+- Tests call public methods instead of reaching into those locators.
+- AuthApi and BookApi keep the APIRequestContext as a private constructor
+  dependency.
+
+Inheritance
+
+- BookStorePage, LoginPage, and Profile extend BasePage.
+- BasePage stores the Playwright Page and provides a shared goto(url) method.
+- Profile uses the inherited navigation method and keeps its profile-specific
+  URL and page-content checks in gotoProfilePage().
+
+Composition and Dependency Injection
+
+- The Playwright fixtures create Page Object and API client instances.
+- The fixtures pass Playwright's Page or APIRequestContext into constructors.
+- Test files receive those ready-to-use objects from fixtures.
+- This keeps object creation separate from test scenarios.
+
+Test Data
+
+- User, book, and search data are stored separately from page and API classes.
+- Plain TypeScript objects and constants are appropriate for the current data;
+  dedicated data classes are not required.
+
+Polymorphism
+
+- There is no meaningful use of polymorphism in the current project because there are not currently multiple page or API
+  implementations that need to be interchangeable.
+
+
+3. Improvements Recommended for the Current Code
+
+1. Add explicit API response types and validation.
+   AuthApi reads JSON without a declared response shape or runtime validation.
+   Define response types for login and token operations, validate required
+   fields, and report non-success HTTP status codes with useful response
+   details.
+
+2. Give BookApi methods explicit return types.
+   If a method returns Playwright's APIResponse, declare that return type.
+   Check non-success responses or make the caller's responsibility to inspect
+   them explicit. Be deliberate about delete operations used for cleanup,
+   where a missing book may be an expected condition.
+
+3. Avoid ambiguous success-shaped fallbacks.
+   getIsbnFromFirstResult() currently returns an empty string when it cannot
+   find an ISBN. Consider throwing a descriptive error instead. This can also
+   reduce non-null assertions (!) in the tests.
+
+4. Reduce repeated workflows when repetition grows.
+   Several tests repeat login, book search, ISBN retrieval, and add/delete
+   steps. Extract only stable, repeated workflows into a small helper or
+   fixture. Keep each test readable and avoid building a large "base test"
+   class.
+
+5. Remove obsolete commented-out implementations and unused fixture code.
+   Keeping one active implementation for each responsibility makes the design
+   easier to understand.
+
+6. Keep names consistent.
+   Use names that communicate the role of each class, for example a page class
+   name that matches its file and fixture name.
+
+
+4. Advanced Improvements
+
+- Apply SOLID principles pragmatically:
+  - Single Responsibility: keep page interactions in Page Objects and HTTP
+    operations in API clients.
+  - Dependency Inversion: continue injecting Playwright dependencies rather
+    than constructing them inside API and page classes.
+  - Open/Closed and Liskov Substitution: consider these when there are real
+    alternate implementations, not as a reason to add unnecessary inheritance.
+
+- Use typed request and response models for API contracts. Add small runtime
+  validators at the network boundary because TypeScript types alone do not
+  validate JSON received at runtime.
+
+- If error handling becomes duplicated across API clients, extract a shared
+  response-validation helper or a small API base class. Do this only when
+  there is enough common behavior to justify it.
+
+- If end-to-end workflows are reused across many tests, compose a small
+  workflow/service object from Page Objects and API clients. Keep the Page
+  Objects focused on one page and avoid coupling them directly to test data.
+
+- Add interfaces or strategy implementations only when the project needs
+  interchangeable behaviors, such as multiple environments or alternate
+  service implementations. Do not add polymorphism just to demonstrate it.
+
+
+5. Summary
+
+The project already uses practical OOP through Page Objects, API client
+classes, encapsulation, inheritance, and fixture-based dependency injection.
+The best next steps are to strengthen API typing and error handling, handle
+missing ISBNs explicitly, and reduce genuine test duplication. Advanced
+patterns should be introduced only when the project has a concrete need for
+them.
