@@ -61,7 +61,7 @@ Test Data
 - Plain TypeScript objects and constants are appropriate for the current data;
   dedicated data classes are not required.
 - UserData currently includes the username, password, and user ID as plain
-  object properties. Do not commit real credentials to version control.
+  object properties.
 
 Polymorphism
 
