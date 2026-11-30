@@ -1,4 +1,4 @@
-import { APIRequestContext } from "@playwright/test";
+import type { APIRequestContext, APIResponse } from "@playwright/test";
 import {
   Post_Book_API_URL,
   Delete_Book_API_URL,
@@ -15,9 +15,9 @@ export class BookApi {
     userId: string,
     token: string,
     isbn: string
-  ) {
+  ): Promise<APIResponse> {
 
-    return await this.request.post(
+    return this.request.post(
       Post_Book_API_URL,
       {
         headers: {
@@ -38,9 +38,9 @@ export class BookApi {
     userId: string,
     token: string,
     isbn: string
-  ) {
+  ): Promise<APIResponse> {
 
-    return await this.request.delete(
+    return this.request.delete(
       Delete_Book_API_URL,
       {
         headers: {
@@ -58,17 +58,15 @@ export class BookApi {
   async getUserInfo(
     userId: string,
     token: string
-  ) {
+  ): Promise<APIResponse> {
 
-    const response = await this.request.get(`${GetUser_API_URL}/${userId}`,
+    return this.request.get(`${GetUser_API_URL}/${userId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`
         }
       }
     );
-
-    return response;
   }
 
 }

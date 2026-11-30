@@ -35,17 +35,18 @@ Page Object Model
 
 Encapsulation
 
-- Page classes use private readonly Locator fields for page elements.
+- Concrete page classes use private readonly Locator fields for page elements.
 - Tests call public methods instead of reaching into those locators.
+- BasePage exposes its Playwright Page to subclasses through a protected field.
 - AuthApi and BookApi keep the APIRequestContext as a private constructor
   dependency.
 
 Inheritance
 
-- BookStorePage, LoginPage, and Profile extend BasePage.
-- BasePage stores the Playwright Page and provides a shared goto(url) method.
-- Profile uses the inherited navigation method and keeps its profile-specific
-  URL and page-content checks in gotoProfilePage().
+- BookStorePage, LoginPage, and ProfilePage extend BasePage.
+- BasePage provides a shared goto(url) method.
+- ProfilePage uses the inherited navigation method and keeps its
+  profile-specific URL and page-content checks in gotoProfilePage().
 
 Composition and Dependency Injection
 
@@ -59,51 +60,19 @@ Test Data
 - User, book, and search data are stored separately from page and API classes.
 - Plain TypeScript objects and constants are appropriate for the current data;
   dedicated data classes are not required.
+- UserData currently includes the username, password, and user ID as plain
+  object properties. Do not commit real credentials to version control.
 
 Polymorphism
 
-- There is no meaningful use of polymorphism in the current project because there are not currently multiple page or API
-  implementations that need to be interchangeable.
+- There is no meaningful use of polymorphism in the current project because
+  there are not multiple page or API implementations that need to be
+  interchangeable.
 
 
-3. Improvements Recommended for the Current Code
+3. Advanced Improvements
 
-1. API response types and validation (implemented).
-   AuthApi defines LoginResponse and GenerateTokenResponse, validates the
-   required userId and token fields at runtime, and reports non-success HTTP
-   status codes with response details. The API test consumes the typed token
-   response.
-
-2. Give BookApi methods explicit return types.
-   If a method returns Playwright's APIResponse, declare that return type.
-   Check non-success responses or make the caller's responsibility to inspect
-   them explicit. Be deliberate about delete operations used for cleanup,
-   where a missing book may be an expected condition.
-
-3. Avoid ambiguous success-shaped fallbacks.
-   getIsbnFromFirstResult() currently returns an empty string when it cannot
-   find an ISBN. Consider throwing a descriptive error instead. This can also
-   reduce non-null assertions (!) in the tests.
-
-4. Reduce repeated workflows when repetition grows.
-   Several tests repeat login, book search, ISBN retrieval, and add/delete
-   steps. Extract only stable, repeated workflows into a small helper or
-   fixture. Keep each test readable and avoid building a large "base test"
-   class.
-
-5. Cleanup of obsolete code (partially implemented).
-   Removed inactive fixture alternatives, the commented-out API login
-   implementation, and the unused reference data fixture. BookStorePage still
-   contains commented-out locator alternatives that can be removed later.
-
-6. Naming consistency (implemented).
-   Page Object class names match their file names; ProfilePage is used
-   consistently by its fixture and tests.
-
-
-4. Advanced Improvements
-
-4.1 Apply SOLID principles pragmatically:
+3.1 Apply SOLID principles pragmatically:
   - Single Responsibility: keep page interactions in Page Objects and HTTP
     operations in API clients.
   - Dependency Inversion: continue injecting Playwright dependencies rather
@@ -111,28 +80,32 @@ Polymorphism
   - Open/Closed and Liskov Substitution: consider these when there are real
     alternate implementations, not as a reason to add unnecessary inheritance.
 
-4.2 Extend typed request and response models as API contracts grow. Keep
-  runtime validators at the network boundary because TypeScript types alone do
-  not validate JSON received at runtime.
+3.2 AuthApi already defines response types and validates the HTTP status and
+  response shape at runtime for login and token generation. BookApi currently
+  returns APIResponse without validating endpoint-specific response bodies.
+  Add response models and runtime validation there when callers need to rely
+  on those response bodies; TypeScript types alone do not validate network JSON.
 
-4.3 If error handling becomes duplicated across API clients, extract a shared
-  response-validation helper or a small API base class. Do this only when
-  there is enough common behavior to justify it.
+3.3 AuthApi currently shares its status and response-shape checks through a
+  private helper. If equivalent validation is added to BookApi, consider
+  extracting shared logic only when there is enough common behavior to justify
+  a shared helper or API base class.
 
-4.4 If end-to-end workflows are reused across many tests, compose a small
+3.4 If end-to-end workflows are reused across many tests, compose a small
   workflow/service object from Page Objects and API clients. Keep the Page
   Objects focused on one page and avoid coupling them directly to test data.
 
-4.5 Add interfaces or strategy implementations only when the project needs
+3.5 Add interfaces or strategy implementations only when the project needs
   interchangeable behaviors, such as multiple environments or alternate
   service implementations. Do not add polymorphism just to demonstrate it.
 
 
-5. Summary
+4. Summary
 
 The project already uses practical OOP through Page Objects, API client
 classes, encapsulation, inheritance, and fixture-based dependency injection.
-The best next steps are to strengthen API typing and error handling, handle
-missing ISBNs explicitly, and reduce genuine test duplication. Advanced
-patterns should be introduced only when the project has a concrete need for
-them.
+AuthApi already validates its responses; useful next steps are to add
+BookApi response validation if needed, make missing or malformed ISBNs fail
+explicitly (BookStorePage currently returns an empty string), and reduce
+genuine test duplication. Advanced patterns should be introduced only when
+the project has a concrete need for them.

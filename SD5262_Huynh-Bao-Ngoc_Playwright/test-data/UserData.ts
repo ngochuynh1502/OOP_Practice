@@ -1,16 +1,5 @@
-function getRequiredEnvironmentVariable(name: string): string {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-  return value;
-}
-
 export const userData = {
-  get username(): string {
-    return getRequiredEnvironmentVariable('TEST_USERNAME');
-  },
-  get password(): string {
-    return getRequiredEnvironmentVariable('TEST_PASSWORD');
-  },
+  username: 'ngoctest',
+  password: '!Ngoctest123',
+  userId: 'f199ce03-fc14-4da6-b8c1-fb445a568830',
 };
