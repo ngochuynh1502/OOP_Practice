@@ -1,9 +1,0 @@
-{
-  "scripts": {
-    "test": "npm --prefix SD5262_Huynh-Bao-Ngoc_Playwright run test --",
-    "test:list": "npm --prefix SD5262_Huynh-Bao-Ngoc_Playwright run test -- --list"
-  },
-  "dependencies": {
-    "@playwright/test": "^1.65.1"
-  }
-}

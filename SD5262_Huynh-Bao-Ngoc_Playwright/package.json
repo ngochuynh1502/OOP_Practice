@@ -1,17 +1,9 @@
 {
-  "name": "test_playwright",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "directories": {
-    "test": "tests"
+  "scripts": {
+    "test": "npm --prefix SD5262_Huynh-Bao-Ngoc_Playwright run test --",
+    "test:list": "npm --prefix SD5262_Huynh-Bao-Ngoc_Playwright run test -- --list"
   },
-  "scripts": {},
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@playwright/test": "^1.63.0",
-    "@types/node": "^25.9.5"
+  "dependencies": {
+    "@playwright/test": "^1.65.1"
   }
 }
