@@ -104,8 +104,5 @@ Polymorphism
 
 The project already uses practical OOP through Page Objects, API client
 classes, encapsulation, inheritance, and fixture-based dependency injection.
-AuthApi already validates its responses; useful next steps are to add
-BookApi response validation if needed, make missing or malformed ISBNs fail
-explicitly (BookStorePage currently returns an empty string), and reduce
-genuine test duplication. Advanced patterns should be introduced only when
+AuthApi already validates its responses. Advanced patterns should be introduced only when
 the project has a concrete need for them.
